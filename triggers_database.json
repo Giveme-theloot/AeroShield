@@ -1,0 +1,379 @@
+{
+  "database_version": "0.1",
+  "last_reviewed": "2026-08-02",
+  "intended_use": "Educational prototype for identifying product characteristics that may be relevant to asthma.",
+  "disclaimer": "A match indicates a potential exposure category, not a diagnosis or proof that the product will trigger symptoms.",
+
+  "trigger_categories": {
+    "fragrance_exposure": {
+      "display_name": "Fragrance exposure",
+      "description": "The available product information indicates that the product contains fragrance or is marketed as scented.",
+      "user_message": "Fragranced products may irritate the airways or worsen symptoms for some people with asthma.",
+      "suggestions": [
+        "Use the product in a well-ventilated area.",
+        "Consider a fragrance-free alternative.",
+        "Record whether symptoms occur after using the product."
+      ],
+      "limitations": [
+        "Fragrance sensitivity differs between individuals.",
+        "The presence of fragrance does not prove that the product will cause symptoms."
+      ],
+      "evidence_level": "potential trigger for sensitive individuals"
+    },
+
+    "bleach_irritant": {
+      "display_name": "Bleach-based cleaner",
+      "description": "The product appears to contain sodium hypochlorite or another bleach-related ingredient.",
+      "user_message": "Bleach-based cleaning products may produce fumes that irritate sensitive airways.",
+      "suggestions": [
+        "Use only as directed on the product label.",
+        "Improve ventilation during use.",
+        "Avoid mixing the product with other cleaners."
+      ],
+      "limitations": [
+        "The app does not know the ingredient concentration.",
+        "Actual exposure depends on ventilation, amount used and application method."
+      ],
+      "evidence_level": "recognized airway irritant category"
+    },
+
+    "ammonia_irritant": {
+      "display_name": "Ammonia-based cleaner",
+      "description": "The available ingredient information indicates that the product may contain ammonia.",
+      "user_message": "Ammonia-containing cleaners may irritate the eyes, throat and airways.",
+      "suggestions": [
+        "Use the product with adequate ventilation.",
+        "Avoid breathing fumes directly.",
+        "Follow all manufacturer safety instructions."
+      ],
+      "limitations": [
+        "The product concentration may not be available.",
+        "The ingredient match does not determine personal sensitivity."
+      ],
+      "evidence_level": "recognized airway irritant category"
+    },
+
+    "acidic_cleaner": {
+      "display_name": "Strong acidic cleaner",
+      "description": "The product may contain a strong acidic ingredient such as hydrochloric acid.",
+      "user_message": "Strong acidic cleaning products may release irritating fumes.",
+      "suggestions": [
+        "Use only according to the product directions.",
+        "Ensure good ventilation.",
+        "Avoid combining the product with bleach or other cleaners."
+      ],
+      "limitations": [
+        "The app does not measure airborne concentration.",
+        "Ingredient data may be incomplete."
+      ],
+      "evidence_level": "recognized irritant category"
+    },
+
+    "alkaline_cleaner": {
+      "display_name": "Strong alkaline cleaner",
+      "description": "The product may contain a strongly alkaline ingredient such as sodium hydroxide.",
+      "user_message": "Strong alkaline cleaning products may irritate the respiratory system when fumes or droplets are inhaled.",
+      "suggestions": [
+        "Avoid breathing spray or mist.",
+        "Use the product with adequate ventilation.",
+        "Follow the label instructions carefully."
+      ],
+      "limitations": [
+        "Risk depends on concentration and method of use.",
+        "A barcode record may not contain the complete formula."
+      ],
+      "evidence_level": "recognized irritant category"
+    },
+
+    "quaternary_disinfectant": {
+      "display_name": "Quaternary ammonium disinfectant",
+      "description": "The ingredient list contains a quaternary ammonium compound commonly used in disinfectants.",
+      "user_message": "Some disinfectant compounds may be relevant to respiratory irritation or occupational asthma concerns.",
+      "suggestions": [
+        "Avoid breathing spray or mist.",
+        "Use adequate ventilation.",
+        "Consider a non-spray application when appropriate."
+      ],
+      "limitations": [
+        "The presence of this ingredient does not prove that symptoms will occur.",
+        "The app cannot estimate the user's exposure dose."
+      ],
+      "evidence_level": "documented respiratory concern"
+    },
+
+    "volatile_solvent": {
+      "display_name": "Volatile solvent",
+      "description": "The product contains an alcohol or solvent that may evaporate during use.",
+      "user_message": "Volatile ingredients may contribute to odors or vapors that irritate some people's airways.",
+      "suggestions": [
+        "Use the product in a ventilated space.",
+        "Avoid prolonged exposure to concentrated vapors.",
+        "Monitor whether symptoms occur during or after use."
+      ],
+      "limitations": [
+        "Not every solvent-containing product will cause symptoms.",
+        "Exposure depends on concentration, quantity and ventilation."
+      ],
+      "evidence_level": "possible irritant exposure"
+    },
+
+    "airborne_spray": {
+      "display_name": "Airborne spray or mist",
+      "description": "The product appears to be applied as an aerosol, spray or mist.",
+      "user_message": "Spray products can increase the amount of product that becomes airborne and may be inhaled.",
+      "suggestions": [
+        "Avoid spraying near the face.",
+        "Use the product with ventilation.",
+        "Consider a wipe, liquid or non-aerosol version when available."
+      ],
+      "limitations": [
+        "This warning is based on application method, not a specific ingredient.",
+        "The app cannot measure how much product was inhaled."
+      ],
+      "evidence_level": "exposure-enhancing product form"
+    },
+
+    "pesticide_exposure": {
+      "display_name": "Pesticide product",
+      "description": "The product appears to be categorized as an insecticide, pesticide or pest-control product.",
+      "user_message": "Some pesticide products may contain chemicals or sprays that irritate sensitive airways.",
+      "suggestions": [
+        "Follow the label directions exactly.",
+        "Avoid breathing spray or mist.",
+        "Keep the area ventilated when the label permits."
+      ],
+      "limitations": [
+        "Pesticide products contain many different active ingredients.",
+        "A product-category match does not identify the exact respiratory effect."
+      ],
+      "evidence_level": "product-category warning"
+    },
+
+    "insufficient_information": {
+      "display_name": "Insufficient product information",
+      "description": "The product record does not contain enough information for a reliable trigger assessment.",
+      "user_message": "The app could not find enough ingredient or product-form information to evaluate this product.",
+      "suggestions": [
+        "Check the physical ingredient label.",
+        "Search the manufacturer's product page.",
+        "Upload a clear photograph of the ingredient list."
+      ],
+      "limitations": [
+        "No warning does not mean that the product is safe for every person.",
+        "The available database record may be incomplete."
+      ],
+      "evidence_level": "unknown"
+    }
+  },
+
+  "ingredients": {
+    "fragrance": {
+      "canonical_name": "Fragrance",
+      "aliases": [
+        "fragrance",
+        "parfum",
+        "perfume",
+        "aroma",
+        "scent"
+      ],
+      "trigger_ids": [
+        "fragrance_exposure"
+      ]
+    },
+
+    "sodium_hypochlorite": {
+      "canonical_name": "Sodium hypochlorite",
+      "aliases": [
+        "sodium hypochlorite",
+        "chlorine bleach",
+        "bleach"
+      ],
+      "trigger_ids": [
+        "bleach_irritant"
+      ]
+    },
+
+    "ammonia": {
+      "canonical_name": "Ammonia",
+      "aliases": [
+        "ammonia",
+        "ammonium hydroxide",
+        "ammonia solution"
+      ],
+      "trigger_ids": [
+        "ammonia_irritant"
+      ]
+    },
+
+    "hydrochloric_acid": {
+      "canonical_name": "Hydrochloric acid",
+      "aliases": [
+        "hydrochloric acid",
+        "hydrogen chloride",
+        "muriatic acid"
+      ],
+      "trigger_ids": [
+        "acidic_cleaner"
+      ]
+    },
+
+    "sodium_hydroxide": {
+      "canonical_name": "Sodium hydroxide",
+      "aliases": [
+        "sodium hydroxide",
+        "caustic soda",
+        "lye"
+      ],
+      "trigger_ids": [
+        "alkaline_cleaner"
+      ]
+    },
+
+    "benzalkonium_chloride": {
+      "canonical_name": "Benzalkonium chloride",
+      "aliases": [
+        "benzalkonium chloride",
+        "alkyl dimethyl benzyl ammonium chloride",
+        "adbac"
+      ],
+      "trigger_ids": [
+        "quaternary_disinfectant"
+      ]
+    },
+
+    "didecyldimethylammonium_chloride": {
+      "canonical_name": "Didecyldimethylammonium chloride",
+      "aliases": [
+        "didecyldimethylammonium chloride",
+        "didecyl dimethyl ammonium chloride",
+        "ddac"
+      ],
+      "trigger_ids": [
+        "quaternary_disinfectant"
+      ]
+    },
+
+    "ethanol": {
+      "canonical_name": "Ethanol",
+      "aliases": [
+        "ethanol",
+        "ethyl alcohol",
+        "alcohol denat",
+        "denatured alcohol"
+      ],
+      "trigger_ids": [
+        "volatile_solvent"
+      ]
+    },
+
+    "isopropyl_alcohol": {
+      "canonical_name": "Isopropyl alcohol",
+      "aliases": [
+        "isopropyl alcohol",
+        "isopropanol",
+        "2-propanol",
+        "rubbing alcohol"
+      ],
+      "trigger_ids": [
+        "volatile_solvent"
+      ]
+    }
+  },
+
+  "product_form_rules": [
+    {
+      "rule_id": "FORM-001",
+      "field": "combined_product_text",
+      "keywords": [
+        "aerosol",
+        "spray",
+        "mist",
+        "atomizer"
+      ],
+      "trigger_ids": [
+        "airborne_spray"
+      ],
+      "match_method": "keyword"
+    },
+    {
+      "rule_id": "FORM-002",
+      "field": "combined_product_text",
+      "keywords": [
+        "air freshener",
+        "room fragrance",
+        "scent booster",
+        "scented"
+      ],
+      "trigger_ids": [
+        "fragrance_exposure"
+      ],
+      "match_method": "keyword"
+    },
+    {
+      "rule_id": "FORM-003",
+      "field": "combined_product_text",
+      "keywords": [
+        "insecticide",
+        "pesticide",
+        "bug spray",
+        "roach killer",
+        "ant killer",
+        "flea spray"
+      ],
+      "trigger_ids": [
+        "pesticide_exposure",
+        "airborne_spray"
+      ],
+      "match_method": "keyword"
+    }
+  ],
+
+  "negative_claims": [
+    {
+      "claim_id": "CLAIM-001",
+      "keywords": [
+        "fragrance free",
+        "fragrance-free"
+      ],
+      "related_trigger_id": "fragrance_exposure",
+      "meaning": "The product claims not to contain added fragrance.",
+      "warning": "Do not remove a fragrance warning if the ingredient list separately contains fragrance-related terms."
+    },
+    {
+      "claim_id": "CLAIM-002",
+      "keywords": [
+        "unscented"
+      ],
+      "related_trigger_id": "fragrance_exposure",
+      "meaning": "The product claims to have no noticeable scent.",
+      "warning": "Unscented does not always mean fragrance-free."
+    }
+  ],
+
+  "data_quality_rules": {
+    "complete": {
+      "requirements": [
+        "product name is present",
+        "ingredient text is present",
+        "product category is present"
+      ]
+    },
+    "partial": {
+      "requirements": [
+        "product name is present",
+        "ingredient text or product category is present"
+      ]
+    },
+    "minimal": {
+      "requirements": [
+        "only product name or brand is present"
+      ]
+    },
+    "missing": {
+      "requirements": [
+        "no usable product or ingredient information is present"
+      ],
+      "add_trigger_id": "insufficient_information"
+    }
+  }
+}
